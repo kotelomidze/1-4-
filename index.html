@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ტექნოლოგიები განათლებაში - ქვიზი</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .text-panel, .quiz-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .text-panel h2, .quiz-panel h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-top: 0;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+        .text-content {
+            font-size: 15px;
+            text-align: justify;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 15px;
+            border-right: 2px solid #ecf0f1;
+        }
+        /* Scrollbar styling */
+        .text-content::-webkit-scrollbar { width: 6px; }
+        .text-content::-webkit-scrollbar-thumb { background: #bdc3c7; border-radius: 10px; }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #ecf0f1;
+            border-radius: 8px;
+            background-color: #fafbfc;
+        }
+        .question h4 {
+            margin-top: 0;
+            color: #34495e;
+            font-size: 16px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: 1px solid transparent;
+        }
+        .option-label:hover {
+            background-color: #eaeded;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        .correct-answer {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+        }
+        .wrong-answer {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+        #result-box {
+            display: none;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="text-panel">
+        <h2>საკითხავი ტექსტი: ტექნოლოგიები განათლებაში</h2>
+        <div class="text-content">
+            <p>თანამედროვე მსოფლიოში ტექნოლოგიები განათლების სისტემის მნიშვნელოვანი ნაწილია. ციფრული პლატფორმები, ხელოვნური ინტელექტი და ვირტუალური რეალობა სწრაფად ავითარებს სწავლების პროცესს. დღეს სწავლა შეიძლება როგორც სკოლაში ან უნივერსიტეტში, ისე სახლში კომპიუტერით.</p>
+            <p>უნივერსიტეტებში სასწავლო მიზნით ხშირად იყენებენ სხვადასხვა ელექტრონულ პლატფორმას. ამ პლატფორმებზე სტუდენტებს შეუძლიათ ნახონ და წაიკითხონ სასწავლო კურსის მასალა, შეასრულონ ინტერაქციული დავალებები, დაწერონ ქვიზები, ჩააბარონ გამოცდები. ასეთი სასწავლო პლატფორმები ძალიან კომფორტულია ლექტორებისთვისაც და სტუდენტებისთვისაც. სტუდენტებს სწავლისთვის ნაკლები დრო სჭირდებათ, რადგან მათ, ასევე, შეუძლიათ ისწავლონ სახლიდან გაუსვლელად. თბილისის სახელმწიფო უნივერსიტეტში მუშაობს „მუდლის“ პლატფორმა. ამ პლატფორმაზე შექმნილია ბევრი სასწავლო კურსი. აქ სტუდენტებმა უნდა გაიარონ რეგისტრაცია, შექმნან ანგარიში და მიიღონ მათთვის საინტერესო ინფორმაცია. ამისთვის სტუდენტებს სჭირდებათ უნივერსიტეტის ელექტრონული ფოსტის მისამართი. დღეს ამ პლატფორმაზე მუშაობა შესაძლებელია ტელეფონითაც.</p>
+            <p>როგორც სპეციალისტები ამბობენ, ტექნოლოგიების გამოყენება სწავლის პროცესს უფრო მარტივს და საინტერესოს ხდის. სტუდენტებს შეუძლიათ ისწავლონ სახლიდან, ნახონ ვიდეოგაკვეთილები, იმუშაონ ონლაინ პროგრამებით და შეასრულონ ონლაინ დავალებები. მაგალითად, ახალგაზრდებში პოპულარულია უცხო ენის სასწავლო აპლიკაციები. მოსწავლეებს თავისუფლად შეუძლიათ შევიდნენ მათთვის საინტერესო პროგრამაში და ნებისმიერ დროს გააკეთონ ტესტები, მოუსმინონ აუდიოგაკვეთილებს.</p>
+            <p>თუმცა, სასწავლო პროცესში ტექნოლოგიების გამოყენება ზოგჯერ რთულია. ხანდახან მოსწავლეებს არ აქვთ სახლში კომპიუტერი ან ინტერნეტი, განსაკუთრებით მაღალმთიან რაიონებში. ტელეფონებით მუშაობა კი ზოგჯერ ნაკლებად კომფორტულია. გარდა ამისა, მასწავლებლებმაც უნდა იცოდნენ ახალი ტექნოლოგიების გამოყენება.</p>
+            <p>შეიძლება ითქვას, რომ დღეს ტექნოლოგიებმა შეცვალა ტრადიციული სწავლების მოდელები. ახლა სტუდენტებს შეუძლიათ შეარჩიონ თავიანთი ტემპი და მათთვის საინტერესო მასალა.</p>
+            <p>მომავლის სკოლა ინოვაციების გარეშე ვერ იარსებებს. საჭიროა ბალანსი ტექნოლოგიებსა და ადამიანურ ურთიერთობებს შორის. მნიშვნელოვანია, რომ მოსწავლეებმა არა მხოლოდ ცოდნა მიიღონ, არამედ განუვითარდეთ ისეთი უნარები, როგორებიცაა ანალიტიკური აზროვნება, გადაწყვეტილების მიღება და პასუხისმგებლობა.</p>
+            <p>ტექნოლოგიები განათლებაში დიდი შესაძლებლობაა, მაგრამ მათი სწორად გამოყენებისთვის საჭიროა ადმინისტრაციის, მასწავლებლებისა და საზოგადოების თანამშრომლობა.</p>
+        </div>
+    </div>
+
+    <div class="quiz-panel">
+        <h2>შეამოწმე შენი ცოდნა</h2>
+        <form id="quiz-form">
+            <div class="question" data-correct="b">
+                <h4>1. რა არის ამ ტექსტის მთავარი სათქმელი?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q1" value="a"> ა) ტექნოლოგიები სრულად ჩაანაცვლებს მასწავლებლებს.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="b"> ბ) ტექნოლოგიები სასარგებლოა, თუმცა საჭიროა ბალანსი და ადამიანური ურთიერთობების შენარჩუნება.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="c"> გ) ტექნოლოგიების გამოყენება მხოლოდ უნივერსიტეტებშია გამართლებული.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="d"> დ) ტრადიციული სწავლება ტექნოლოგიებზე ბევრად ეფექტურია.</label>
+                </div>
+            </div>
+
+            <div class="question" data-correct="c">
+                <h4>2. რა უპირატესობა აქვს სასწავლო პლატფორმებს სტუდენტებისთვის?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q2" value="a"> ა) ათავისუფლებს მათ გამოცდების ჩაბარებისგან.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="b"> ბ) უფასოდ არიგებს კომპიუტერებსა და ტელეფონებს.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="c"> გ) ეხმარება დროის დაზოგვაში, რადგან დისტანციურად სწავლაც შეუძლიათ.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="d"> დ) განკუთვნილია მხოლოდ უცხო ენების სასწავლად.</label>
+                </div>
+            </div>
+
+            <div class="question" data-correct="b">
+                <h4>3. რა არის აუცილებელი თბილისის სახელმწიფო უნივერსიტეტის პლატფორმა „მუდლზე“ დასარეგისტრირებლად?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q3" value="a"> ა) პირადობის მოწმობა</label>
+                    <label class="option-label"><input type="radio" name="q3" value="b"> ბ) უნივერსიტეტის ელექტრონული ფოსტის მისამართი</label>
+                    <label class="option-label"><input type="radio" name="q3" value="c"> გ) მობილური ტელეფონის ნომერი</label>
+                    <label class="option-label"><input type="radio" name="q3" value="d"> დ) სპეციალური მოსაწვევი ბარათი</label>
+                </div>
+            </div>
+
+            <div class="question" data-correct="a">
+                <h4>4. რას მიიჩნევენ სპეციალისტები ტექნოლოგიების მთავარ მიღწევად სწავლების პროცესში?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q4" value="a"> ა) პროცესს ხდის უფრო მარტივს და საინტერესოს.</label>
+                    <label class="option-label"><input type="radio" name="q4" value="b"> ბ) ამცირებს სტუდენტების რაოდენობას უნივერსიტეტებში.</label>
+                    <label class="option-label"><input type="radio" name="q4" value="c"> გ) სრულად ანაცვლებს ბეჭდურ წიგნებს.</label>
+                    <label class="option-label"><input type="radio" name="q4" value="d"> დ) ართულებს ტესტებისა და გამოცდების პროცესს.</label>
+                </div>
+            </div>
+
+            <div class="question" data-correct="b">
+                <h4>5. რა არის ტექნოლოგიების გამოყენების ერთ-ერთი მთავარი გამოწვევა (სირთულე) ტექსტის მიხედვით?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q5" value="a"> ა) სტუდენტებს არ მოსწონთ ვიდეოგაკვეთილების ყურება.</label>
+                    <label class="option-label"><input type="radio" name="q5" value="b"> ბ) ყველას არ აქვს წვდომა კომპიუტერსა და ინტერნეტზე.</label>
+                    <label class="option-label"><input type="radio" name="q5" value="c"> გ) პლატფორმებზე მუშაობა მობილური ტელეფონით შეუძლებელია.</label>
+                    <label class="option-label"><input type="radio" name="q5" value="d"> დ) ონლაინ პროგრამები მოსწავლეებისთვის სახიფათოა.</label>
+                </div>
+            </div>
+
+            <div class="question" data-correct="c">
+                <h4>6. რატომ არის ნახსენები ტექსტში მაღალმთიანი რაიონები?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q6" value="a"> ა) იმის ხაზგასასმელად, რომ იქ საუკეთესო ინტერნეტია.</label>
+                    <label class="option-label"><input type="radio" name="q6" value="b"> ბ) რადგან მუდლის პლატფორმა მხოლოდ იქ შეიქმნა.</label>
+                    <label class="option-label"><input type="radio" name="q6" value="c"> გ) იმის საჩვენებლად, რომ ტექნოლოგიური ხელმისაწვდომობა ყველგან თანაბარი არ არის.</label>
+                    <label class="option-label"><input type="radio" name="q6" value="d"> დ) რადგან იქ სტუდენტებს სწავლისთვის მეტი დრო სჭირდებათ.</label>
+                </div>
+            </div>
+
+            <div class="question" data-correct="b">
+                <h4>7. ტექსტის თანახმად, მხოლოდ ცოდნის მიღება საკმარისია თანამედროვე მოსწავლისთვის?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q7" value="a"> ა) დიახ, ეს სკოლისა და უნივერსიტეტის ერთადერთი მიზანია.</label>
+                    <label class="option-label"><input type="radio" name="q7" value="b"> ბ) არა, ასევე აუცილებელია ისეთი უნარების განვითარება, როგორიცაა ანალიტიკური აზროვნება.</label>
+                    <label class="option-label"><input type="radio" name="q7" value="c"> გ) არა, მთავარია მოსწავლემ მხოლოდ კომპიუტერის გამოყენება ისწავლოს.</label>
+                    <label class="option-label"><input type="radio" name="q7" value="d"> დ) ტექსტში ეს საკითხი საერთოდ არ არის განხილული.</label>
+                </div>
+            </div>
+
+            <div class="question" data-correct="a">
+                <h4>8. რას ნიშნავს ტექსტში მოცემული ფრაზა: „სტუდენტებს შეუძლიათ შეარჩიონ თავიანთი ტემპი“?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q8" value="a"> ა) შეუძლიათ აირჩიონ, სწრაფად გაიარონ მასალა თუ ნელა, საკუთარი საჭიროების მიხედვით.</label>
+                    <label class="option-label"><input type="radio" name="q8" value="b"> ბ) შეუძლიათ გადაწყვიტონ, რომელ საათზე მივიდნენ უნივერსიტეტის შენობაში.</label>
+                    <label class="option-label"><input type="radio" name="q8" value="c"> გ) შეუძლიათ აირჩიონ, რომელი მასწავლებელი წაუკითხავს ლექციას.</label>
+                    <label class="option-label"><input type="radio" name="q8" value="d"> დ) შეუძლიათ საერთოდ უარი თქვან სასწავლო პროცესზე.</label>
+                </div>
+            </div>
+
+            <div class="question" data-correct="d">
+                <h4>9. ვისი თანამშრომლობაა საჭირო ტექნოლოგიების სწორად გამოსაყენებლად (ბოლო აბზაცის მიხედვით)?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q9" value="a"> ა) მხოლოდ მასწავლებლების და სტუდენტების.</label>
+                    <label class="option-label"><input type="radio" name="q9" value="b"> ბ) მთავრობისა და უცხოური კომპანიების.</label>
+                    <label class="option-label"><input type="radio" name="q9" value="c"> გ) მხოლოდ ტექნოლოგიური ექსპერტებისა და პროგრამისტების.</label>
+                    <label class="option-label"><input type="radio" name="q9" value="d"> დ) ადმინისტრაციის, მასწავლებლებისა და საზოგადოების.</label>
+                </div>
+            </div>
+
+            <div class="question" data-correct="b">
+                <h4>10. რომელი განცხადებაა <span style="color:red;">მცდარი</span> ტექსტის მიხედვით?</h4>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q10" value="a"> ა) მასწავლებლებს სჭირდებათ ახალი ტექნოლოგიების ცოდნა.</label>
+                    <label class="option-label"><input type="radio" name="q10" value="b"> ბ) მომავლის სკოლა ინოვაციების გარეშეც მარტივად შეძლებს არსებობას.</label>
+                    <label class="option-label"><input type="radio" name="q10" value="c"> გ) ციფრული პლატფორმები სწავლების პროცესს ავითარებს.</label>
+                    <label class="option-label"><input type="radio" name="q10" value="d"> დ) ტექნოლოგიებმა ტრადიციული სწავლების მოდელები შეცვალა.</label>
+                </div>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="checkQuiz()">პასუხების შემოწმება</button>
+            <div id="result-box"></div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function checkQuiz() {
+        const questions = document.querySelectorAll('.question');
+        let score = 0;
+
+        // Reset previous colors
+        document.querySelectorAll('.option-label').forEach(label => {
+            label.classList.remove('correct-answer', 'wrong-answer');
+        });
+
+        questions.forEach(q => {
+            const correctAnswer = q.getAttribute('data-correct');
+            const options = q.querySelectorAll('input[type="radio"]');
+            let answered = false;
+
+            options.forEach(opt => {
+                if (opt.checked) {
+                    answered = true;
+                    if (opt.value === correctAnswer) {
+                        opt.parentElement.classList.add('correct-answer');
+                        score++;
+                    } else {
+                        opt.parentElement.classList.add('wrong-answer');
+                        // Highlight the correct one as well
+                        q.querySelector(`input[value="${correctAnswer}"]`).parentElement.classList.add('correct-answer');
+                    }
+                }
+            });
+
+            // If user didn't select any answer, just highlight the correct one
+            if (!answered) {
+                 q.querySelector(`input[value="${correctAnswer}"]`).parentElement.classList.add('correct-answer');
+            }
+        });
+
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'block';
+        
+        if (score === 10) {
+            resultBox.style.backgroundColor = '#d4edda';
+            resultBox.style.color = '#155724';
+            resultBox.innerHTML = `გილოცავთ! თქვენი შედეგია ${score} / 10. შესანიშნავი ნამუშევარია!`;
+        } else if (score >= 6) {
+            resultBox.style.backgroundColor = '#fff3cd';
+            resultBox.style.color = '#856404';
+            resultBox.innerHTML = `კარგია! თქვენი შედეგია ${score} / 10.`;
+        } else {
+            resultBox.style.backgroundColor = '#f8d7da';
+            resultBox.style.color = '#721c24';
+            resultBox.innerHTML = `თქვენი შედეგია ${score} / 10. გირჩევთ, ტექსტი თავიდან გადაიკითხოთ.`;
+        }
+    }
+</script>
+
+</body>
+</html>
